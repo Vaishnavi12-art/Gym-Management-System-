@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FitLife Gym</title>
+  <link rel="stylesheet" href="gyms.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<section id="auth" class="auth-section">
+  <div class="auth-container">
+    <h2>Member Access</h2>
+
+    
+    <div class="auth-form">
+      <h3>Signup</h3>
+      <input type="email" id="signupUser" placeholder="Email" required>
+      <input type="password" id="signupPass" placeholder="Password" required>
+      <button class="btn" onclick="signup()">Create Account</button>
+    </div>
+
+    <div class="auth-form">
+      <h3>Login</h3>
+      <input type="email" id="loginUser" placeholder="Email" required>
+      <input type="password" id="loginPass" placeholder="Password" required>
+      <button class="btn" onclick="login()">Login</button>
+    </div>
+
+    <button class="btn logout-btn" onclick="logout()">Logout</button>
+
+    <p id="status"></p>
+  </div>
+</section>
+
+<div id="mainPage" style="display: none;">
+
+<header>
+  <div class="header-brand">
+    <h1>FitLife</h1>
+    <p id="usernameDisplay" class="user-badge"></p>
+  </div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#plans">Plans</a>
+    <a href="#progress">Progress</a>
+    <a href="#workout">Workout</a>
+    <a href="#diet">Diet</a>
+    <a href="#trainers">Trainers</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="header-actions">
+    <button class="btn logoutBtn" onclick="logout()">Logout</button>
+    <button class="btn theme-toggle" onclick="toggleTheme()">Toggle Theme</button>
+  </div>
+</header>
+
+<section id="home" class="hero">
+  <div class="hero-content">
+    <h2>Transform Your Body, Elevate Your Life</h2>
+    <p>Join FitLife and achieve your fitness goals with our expert guidance.</p>
+    <button class="btn cta" onclick="joinNow()">Join Now</button>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="container">
+    <h2>About FitLife</h2>
+    <p>FitLife Gym is dedicated to helping you achieve your fitness dreams. Our mission is to provide a supportive environment with state-of-the-art equipment and personalized training programs.</p>
+    <p>Our team of certified trainers brings years of experience to guide you every step of the way.</p>
+  </div>
+</section>
+
+<section id="profile" class="section">
+  <div class="container profile-grid">
+    <div class="profile-card">
+      <h2>Member Profile</h2>
+      <div class="profile-summary">
+        <p><strong>Username:</strong> <span id="displayUser">-</span></p>
+        <p><strong>Name:</strong> <span id="profileName">-</span></p>
+        <p><strong>Age:</strong> <span id="profileAge">-</span></p>
+        <p><strong>Weight:</strong> <span id="profileWeight">-</span> kg</p>
+        <p><strong>Goal:</strong> <span id="profileGoal">-</span></p>
+      </div>
+      <form id="profileForm" class="profile-form">
+        <label for="profileNameInput">Name</label>
+        <input type="text" id="profileNameInput" placeholder="Full Name" required>
+        <label for="profileAgeInput">Age</label>
+        <input type="number" id="profileAgeInput" placeholder="Age" required>
+        <label for="profileWeightInput">Weight (kg)</label>
+        <input type="number" id="profileWeightInput" placeholder="Current Weight" required>
+        <label for="profileGoalInput">Goal</label>
+        <input type="text" id="profileGoalInput" placeholder="Fitness Goal" required>
+        <button type="submit" class="btn">Save Profile</button>
+      </form>
+    </div>
+
+    <div class="bmi-card">
+      <h2>BMI Calculator</h2>
+      <form id="bmiForm" class="bmi-form">
+        <label for="bmiHeight">Height (cm)</label>
+        <input type="number" id="bmiHeight" placeholder="Enter height" required>
+        <label for="bmiWeight">Weight (kg)</label>
+        <input type="number" id="bmiWeight" placeholder="Enter weight" required>
+        <button type="submit" class="btn">Calculate BMI</button>
+      </form>
+      <div id="bmiResult" class="bmi-result">Your BMI will appear here.</div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="section">
+  <div class="container">
+    <h2>Our Programs</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Weight Training</h3>
+        <p>Build strength and muscle with our comprehensive weight training programs.</p>
+      </div>
+      <div class="card">
+        <h3>Cardio</h3>
+        <p>Improve cardiovascular health with high-energy cardio sessions.</p>
+      </div>
+      <div class="card">
+        <h3>Yoga</h3>
+        <p>Find balance and flexibility through our relaxing yoga classes.</p>
+      </div>
+      <div class="card">
+        <h3>Personal Training</h3>
+        <p>Get one-on-one coaching tailored to your specific goals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="plans" class="section">
+  <div class="container">
+    <h2>Membership Plans</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Basic</h3>
+        <p class="price">₹999/month</p>
+        <p>Access to gym equipment and group classes.</p>
+        <button class="btn" onclick="choosePlan('Basic', '₹999/month')">Choose Plan</button>
+      </div>
+      <div class="card">
+        <h3>Standard</h3>
+        <p class="price">₹1999/month</p>
+        <p>Includes personal training sessions and nutrition advice.</p>
+        <button class="btn" onclick="choosePlan('Standard', '₹1999/month')">Choose Plan</button>
+      </div>
+      <div class="card">
+        <h3>Premium</h3>
+        <p class="price">₹2999/month</p>
+        <p>All-inclusive with spa access and priority booking.</p>
+        <button class="btn" onclick="choosePlan('Premium', '₹2999/month')">Choose Plan</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="progress" class="section">
+  <div class="container">
+    <h2>Progress Tracker</h2>
+    <div class="progress-grid">
+      <div class="progress-left">
+        <form id="progressForm" class="progress-form">
+          <label for="progressDate">Date</label>
+          <input type="date" id="progressDate" required>
+          <label for="progressWeight">Weight (kg)</label>
+          <input type="number" id="progressWeight" placeholder="Enter your weight" required>
+          <button type="submit" class="btn">Add Progress</button>
+        </form>
+
+        <div class="progress-list-panel">
+          <h3>Weight History</h3>
+          <ul id="progressList" class="progress-list"></ul>
+        </div>
+      </div>
+      <div class="progress-right">
+        <h3>Weight Trend</h3>
+        <canvas id="progressChart" width="400" height="260"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="workout" class="section">
+  <div class="container">
+    <h2>Workout Planner</h2>
+    <div class="workout-cards">
+      <div class="workout-card">
+        <h3>Weekly Schedule</h3>
+        <ul>
+          <li><strong>Monday:</strong> Chest + Triceps</li>
+          <li><strong>Tuesday:</strong> Back + Biceps</li>
+          <li><strong>Wednesday:</strong> Legs + Core</li>
+          <li><strong>Thursday:</strong> Shoulders + Abs</li>
+          <li><strong>Friday:</strong> Full Body HIIT</li>
+          <li><strong>Saturday:</strong> Yoga & Mobility</li>
+          <li><strong>Sunday:</strong> Rest & Recovery</li>
+        </ul>
+      </div>
+      <div class="workout-card">
+        <h3>How to Use It</h3>
+        <p>Follow this plan to build strength, recover well, and stay consistent.</p>
+        <p>Adjust the schedule depending on your goals and energy levels.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="diet" class="section">
+  <div class="container">
+    <h2>Diet Plan</h2>
+    <div class="diet-grid">
+      <div class="diet-card">
+        <h3>Choose Your Preference</h3>
+        <div class="diet-options">
+          <label><input type="radio" name="dietType" value="veg" checked onchange="renderDietPlan()"> Veg</label>
+          <label><input type="radio" name="dietType" value="nonveg" onchange="renderDietPlan()"> Non-Veg</label>
+        </div>
+      </div>
+      <div class="diet-card diet-plan-card">
+        <h3>Recommended Plan</h3>
+        <div id="dietPlanContent">
+          <h4>Veg Plan</h4>
+          <ul>
+            <li>Breakfast: Oats, fruit, almond milk</li>
+            <li>Lunch: Quinoa bowl with chickpeas</li>
+            <li>Snack: Nuts and yogurt</li>
+            <li>Dinner: Grilled veggies and lentils</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trainers" class="section">
+  <div class="container">
+    <h2>Meet Our Trainers</h2>
+    <div class="cards">
+      <div class="card trainer">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300" alt="Trainer 1">
+        <h3>John Doe</h3>
+        <p>Certified personal trainer with 10 years of experience in strength training.</p>
+      </div>
+      <div class="card trainer">
+        <img src="https://images.unsplash.com/photo-1526403227990-9e6caa1a1b8c?w=300" alt="Trainer 2">
+        <h3>Jane Smith</h3>
+        <p>Yoga instructor specializing in flexibility and mindfulness practices.</p>
+      <div class="card trainer">
+        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300" alt="Trainer 3">
+        <h3>Mike Johnson</h3>
+        <p>Cardio expert helping clients improve endurance and heart health.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <div class="container">
+    <h2>Contact Us</h2>
+    <div class="contact-grid">
+      <div class="contact-left">
+        <div class="contact-info">
+          <p><strong>Phone:</strong> +1 (123) 456-7890</p>
+          <p><strong>Location:</strong> 123 Fitness St, Gym City, GC 12345</p>
+        </div>
+
+        <form id="contactForm">
+          <input type="text" id="name" placeholder="Your Name" required>
+          <input type="email" id="email" placeholder="Your Email" required>
+          <textarea id="message" placeholder="Your Message" required></textarea>
+          <button type="submit" class="btn">Send Message</button>
+        </form>
+
+        <div class="chat-panel">
+          <h3>Chat with FitLife</h3>
+          <div id="chatWindow" class="chat-window">
+            <div class="chat-message bot">Hi there! Ask us about plans, classes, or membership.</div>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" id="chatInput" placeholder="Type your message...">
+            <button type="button" class="btn" onclick="sendChat()">Send</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-right">
+        <h3>Gym Location</h3>
+        <iframe class="map-frame" src="https://www.google.com/maps?q=123+Fitness+St+Gym+City+GC+12345&output=embed" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 FitLife Gym | Stay Strong 💪</p>
+</footer>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
